@@ -1,0 +1,117 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   STATEMENT & MATERIAL STYLES — RUBRA PHASE 4 LUXURY SPECIFICATIONS
+   ========================================================================== */
+
+/* 1. STATEMENT SECTION */
+.statement-wrapper {
+  background-color: var(--color-void, #080604);
+}
+
+.etch-char {
+  display: inline-block;
+  transform: translateY(4px) scale(0.95);
+  filter: blur(4px);
+  will-change: transform, opacity, filter;
+}
+
+.statement-particle {
+  will-change: transform, opacity;
+}
+
+.statement-vignette {
+  background: radial-gradient(circle at center, transparent 40%, rgba(8, 6, 4, 0.95) 90%);
+}
+
+/* 2. MATERIAL SCIENCE SECTION */
+#material-science-container {
+  background-color: var(--color-char, #1E1410);
+  position: relative;
+}
+
+/* Background geological slate styling */
+.stone-grain {
+  background-image: radial-gradient(rgba(234, 224, 213, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Museum column hover micro-interactions */
+.material-col {
+  position: relative;
+  transition: border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: border-color, background-color;
+}
+
+.material-col:hover {
+  background-color: rgba(8, 6, 4, 0.6);
+}
+
+/* Column Active bottom slide bar */
+.col-active-bar {
+  will-change: width;
+}
+
+/* Heat Shimmer Effect (Column 1) */
+.thermal-shimmer-effect {
+  mix-blend-mode: color-dodge;
+  animation: heat-wave 4s linear infinite;
+  will-change: transform;
+}
+
+@keyframes heat-wave {
+  0% {
+    transform: translateY(10%) scaleY(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateY(-5%) scaleY(1.1) skewX(2deg);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-20%) scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* Infinite Marquee Ticker Loop */
+.material-ticker-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-color: var(--color-ash, #3D2E28);
+}
+
+.material-ticker-loop {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Smooth continuous horizontal rotation animation */
+.ticker-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* 3. RESPONSIVE ADAPTATIONS */
+@media (max-width: 767px) {
+  .material-science-grid {
+    grid-template-cols: 1fr;
+    gap: 24px;
+  }
+
+  .material-col {
+    height: 320px;
+    padding: 24px;
+  }
+
+  .material-col .font-serif.text-6xl {
+    font-size: 3.5rem;
+  }
+}

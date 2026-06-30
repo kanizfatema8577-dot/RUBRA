@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RUBRA — The First Material</title>
+    <!-- Prevent Uncaught TypeError: Cannot set property fetch of #<Window> which has only a getter -->
+    <script>
+      (function() {
+        try {
+          let currentFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            get() { return currentFetch; },
+            set(val) { currentFetch = val; },
+            configurable: true,
+            enumerable: true
+          });
+          if (typeof globalThis !== 'undefined') {
+            Object.defineProperty(globalThis, 'fetch', {
+              get() { return currentFetch; },
+              set(val) { currentFetch = val; },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          console.warn('Failed to apply window.fetch getter/setter shim:', e);
+        }
+      })();
+    </script>
+    <!-- Sophisticated Dark Stylesheets -->
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body class="bg-void text-bone selection:bg-kiln selection:text-void">
+    <!-- Main React App Mounting Container -->
+    <div id="root"></div>
+    
+    <!-- Phase 1 Standalone Engine Bootstrapper -->
+    <script type="module" src="/src/main.js"></script>
+    
+    <!-- React Component Application Entrypoint -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

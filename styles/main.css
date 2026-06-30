@@ -1,0 +1,89 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   MAIN CORE STYLESHEET — RUBRA SOPHISTICATED DARK
+   ========================================================================== */
+
+/* Import typography and layout specifications */
+@import "./typography.css";
+@import "./layout.css";
+@import "./civilization.css";
+@import "./material.css";
+@import "./weight.css";
+@import "./provenance.css";
+@import "./acquisition.css";
+@import "./footer.css";
+@import "./mobile.css";
+
+:root {
+  /* Absolute Color Palette Palette */
+  --color-void: #080604;       /* Deep interstellar obsidian void */
+  --color-kiln: #C1440E;       /* High heat oxidation kiln orange */
+  --color-terra: #7A2E10;      /* Rich high-iron Staffordshire clay */
+  --color-char: #1E1410;       /* Carbon gas-fired charred clay dark */
+  --color-ash: #3D2E28;        /* Ash-grey brick sintering boundary */
+  --color-dust: #6B5444;       /* Geological silica marl dust shade */
+  --color-bone: #EAE0D5;       /* Sintered kaolin bone ceramic white */
+  --color-gold: #C4935A;       /* Low-lustre burnished gold accent */
+  --color-glow: #FF7040;       /* Thermal superheated active core glow */
+
+  /* Global Animations and Easing definitions */
+  --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-slow: all 0.7s var(--ease-luxury);
+  --transition-medium: all 0.4s var(--ease-luxury);
+  --transition-fast: all 0.2s var(--ease-luxury);
+}
+
+/* Base Body styling default defaults */
+html, body {
+  background-color: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* Background textures & overlays */
+.stone-grain {
+  background-image: radial-gradient(rgba(30, 20, 16, 0.15) 1px, transparent 1px), 
+                    radial-gradient(rgba(30, 20, 16, 0.15) 1px, var(--color-void) 1px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.clay-texture {
+  background-image: repeating-linear-gradient(45deg, var(--color-char) 0px, var(--color-char) 2px, transparent 2px, transparent 10px);
+  background-size: 10px 10px;
+  opacity: 0.12;
+}
+
+/* Sophisticated Hot Kiln Glow Effect */
+.kiln-glow {
+  box-shadow: 0 0 80px rgba(193, 68, 14, 0.12), 0 0 160px rgba(193, 68, 14, 0.04);
+}
+
+/* Continuous Horizontal Data Ticker */
+@keyframes scroll-ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: scroll-ticker 30s linear infinite;
+}
+
+.ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Custom interactive selections */
+::selection {
+  background-color: var(--color-kiln);
+  color: var(--color-void);
+}

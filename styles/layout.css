@@ -1,0 +1,109 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   LAYOUT, CONTAINERS, AND FRAMING — RUBRA SOPHISTICATED DARK
+   ========================================================================== */
+
+:root {
+  /* Layout Sizing Constants */
+  --frame-width-desktop: 20px;
+  --frame-width-mobile: 12px;
+  --max-content-width: 1440px;
+}
+
+/* Luxury Perimeter Frame Container */
+.luxury-frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  border: var(--frame-width-mobile) solid var(--color-void, #080604);
+  z-index: 50;
+  transition: border-width 0.5s ease-in-out;
+}
+
+@media (min-width: 768px) {
+  .luxury-frame {
+    border-width: var(--frame-width-desktop);
+  }
+}
+
+/* Base Wrapper & Scrollers */
+.rubra-viewport-container {
+  min-height: 100vh;
+  background-color: var(--color-void, #080604);
+  color: var(--color-bone, #EAE0D5);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Content Container Alignment */
+.rubra-section-layout {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 10vw;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .rubra-section-layout {
+    padding: 4rem 6vw;
+  }
+}
+
+/* Grid Structures */
+.rubra-grid-two-column {
+  display: grid;
+  grid-template-cols: 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .rubra-grid-two-column {
+    grid-template-cols: 1.2fr 0.8fr;
+  }
+}
+
+/* Luxury Outer Box/Card Frame */
+.luxury-box-card {
+  border: 1px solid var(--color-ash, #3D2E28);
+  background-color: var(--color-char, #1E1410);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7);
+  transition: all 0.5s ease-in-out;
+}
+
+.luxury-box-card:hover {
+  border-color: rgba(193, 68, 14, 0.35); /* Subtle Kiln border glow on hover */
+}
+
+/* Custom Interactive Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void, #080604);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ash, #3D2E28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-kiln, #C1440E);
+}

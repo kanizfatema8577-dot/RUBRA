@@ -1,0 +1,109 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   PROVENANCE LUXURY STYLESHEET — RUBRA PHASE 8
+   ========================================================================== */
+
+#provenance-section {
+  position: relative;
+  background-color: var(--color-void);
+  border-top: 1px solid var(--color-ash);
+}
+
+/* Premium Passport Board with Double Golden/Ash Border Lines */
+#provenance-passport {
+  background-color: var(--color-char);
+  border: 1px solid var(--color-ash);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  transition: transform 0.6s var(--ease-luxury), border-color 0.4s ease;
+}
+
+#provenance-passport:hover {
+  border-color: rgba(196, 147, 90, 0.24); /* soft gold hint */
+}
+
+/* Macro Photography Spotlight Glass Frame */
+#macro-image-container {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-ash);
+  background-color: var(--color-char);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+}
+
+#macro-image-container svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Microscopic Interactive Glow Spotlight Layer */
+#macro-spotlight {
+  transition: opacity 0.3s ease, transform 0.05s linear;
+  will-change: left, top;
+}
+
+/* Wax Seal Wax Simulation Stamp */
+.wax-seal {
+  background-color: var(--color-kiln);
+  border: 1.5px solid var(--color-glow);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(193, 68, 14, 0.3);
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.wax-seal:hover {
+  transform: rotate(5deg) scale(1.04);
+}
+
+/* Custom Interactive Serial Verification Indicator */
+#reserve-serial-button {
+  transition: all 0.3s var(--ease-luxury);
+}
+
+#reserve-serial-button.animate-pulse {
+  animation: pulse-gold 2s infinite ease-in-out;
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 112, 64, 0.2);
+    border-color: rgba(255, 112, 64, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px rgba(255, 112, 64, 0.4);
+    border-color: var(--color-glow);
+  }
+}
+
+/* Reservation Modal Backdrop Filtering and Depth overlays */
+#reservation-modal-backdrop {
+  backdrop-filter: blur(8px) saturate(80%);
+  -webkit-backdrop-filter: blur(8px) saturate(80%);
+}
+
+#reservation-modal {
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.95), 0 0 50px rgba(196, 147, 90, 0.15);
+  border-color: var(--color-gold);
+}
+
+/* Gold Button Hover Transitions */
+#modal-download-btn {
+  background-color: var(--color-gold);
+  color: var(--color-void);
+  letter-spacing: 0.15em;
+  transition: all 0.4s var(--ease-luxury);
+}
+
+#modal-download-btn:hover:not(:disabled) {
+  background-color: var(--color-bone);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(196, 147, 90, 0.35);
+}
+
+#modal-download-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}

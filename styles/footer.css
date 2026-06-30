@@ -1,0 +1,63 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   FOOTER STYLESHEET — RUBRA CODA PHASE 11
+   ========================================================================== */
+
+#footer-section {
+  position: relative;
+  background-color: var(--color-void);
+  border-top: 1px solid var(--color-ash);
+}
+
+/* 2.5D Rotating/Hover Clay Block styling */
+#footer-brick-interactive {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease-luxury);
+}
+
+#footer-brick-interactive:hover {
+  transform: translateY(-4px) rotateY(4deg);
+}
+
+/* Smooth Navigation links highlights with bottom running borders */
+.footer-nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+
+.footer-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-kiln);
+  transition: width 0.3s var(--ease-luxury);
+}
+
+.footer-nav-link:hover {
+  color: var(--color-bone);
+}
+
+.footer-nav-link:hover::after {
+  width: 100%;
+}
+
+/* Coordinates Stamp badge */
+#footer-section .border {
+  border-color: var(--color-ash);
+  transition: border-color 0.4s ease, color 0.4s ease;
+}
+
+#footer-section .border:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}

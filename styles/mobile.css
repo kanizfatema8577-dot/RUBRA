@@ -1,0 +1,99 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   MOBILE-FIRST OPTIMIZATION & RESPONSIVE STYLES — RUBRA PHASE 12
+   ========================================================================== */
+
+/* Respect User Reduced Motion Preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
+
+.prefers-reduced-motion * {
+  animation-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+  transform: none !important;
+}
+
+/* Force hardware GPU acceleration on high-frequency layout nodes */
+.gpu-accelerated,
+.acquisition-tier-card,
+#provenance-passport,
+#macro-image-container,
+#footer-brick-interactive {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+/* Touch targets >= 44px for high accessibility guidelines */
+button,
+a,
+.cursor-pointer,
+#reserve-serial-button,
+#macro-nav-dots button {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+/* Fine-tune padding / text margins specifically on small viewports */
+@media (max-width: 768px) {
+  #provenance-section,
+  #acquisition-section,
+  #footer-section {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  /* Structural headings text size responsive clamp */
+  #provenance-title,
+  #acquisition-title {
+    font-size: clamp(2.25rem, 8vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Grid adjustment for cards */
+  #provenance-grid,
+  #acquisition-tiers {
+    gap: 2rem !important;
+  }
+
+  /* Hide high-overhead trails on small screens automatically to maintain 60fps */
+  #rubra-easter-canvas {
+    display: none !important;
+  }
+}
+
+/* Low-End Device Optimizations (triggered from PerformanceOptimizer.js) */
+.low-end-device .stone-grain,
+.low-end-device .clay-texture {
+  background-image: none !important;
+  display: none !important;
+}
+
+.low-end-device * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

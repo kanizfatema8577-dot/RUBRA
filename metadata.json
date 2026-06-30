@@ -1,0 +1,10 @@
+{
+  "name": "Remix: Remix: RUBRA Achievements",
+  "description": "A tribute to the world\u0027s first material — hand-fired brick, celebrating 9,000 years of civilization, weight, and absolute permanence.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

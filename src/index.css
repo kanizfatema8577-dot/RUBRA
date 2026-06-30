@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@300;400;500&family=Space+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #080604;
+  --color-kiln: #C1440E;
+  --color-terra: #7A2E10;
+  --color-char: #1E1410;
+  --color-ash: #3D2E28;
+  --color-dust: #6B5444;
+  --color-bone: #EAE0D5;
+  --color-gold: #C4935A;
+  --color-glow: #FF7040;
+
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080604;
+}
+::-webkit-scrollbar-thumb {
+  background: #3D2E28;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C1440E;
+}
+
+/* Custom styles for animations and graphics */
+.stone-grain {
+  background-image: radial-gradient(#1E1410 1px, transparent 1px), radial-gradient(#1E1410 1px, #080604 1px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.clay-texture {
+  background-image: repeating-linear-gradient(45deg, #1E1410 0px, #1E1410 2px, transparent 2px, transparent 10px);
+  background-size: 10px 10px;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); filter: brightness(1.2) drop-shadow(0 0 8px #FF7040); }
+  100% { transform: translateY(0); }
+}
+.heat-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Ticker loop */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-scroll {
+  display: flex;
+  width: max-content;
+  animation: ticker 25s linear infinite;
+}
+.ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Sepia/Archaeological filter for Konami Code */
+.archaeological-mode {
+  filter: sepia(1) contrast(1.1) brightness(0.9) grayscale(0.2) hue-rotate(-10deg);
+  background: #d8c3a5 !important;
+  color: #3e2723 !important;
+}
+
+.archaeological-mode * {
+  border-color: #5d4037 !important;
+}
+
+/* Reverse etching animation styles */
+@keyframes etch {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}

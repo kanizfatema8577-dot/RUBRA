@@ -1,0 +1,473 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   CIVILIZATION TIMELINE STYLES — RUBRA PHASE 3 LUXURY SPECIFICATIONS
+   ========================================================================== */
+
+:root {
+  /* Dynamic Era Theme Color Points */
+  --color-meso-clay: #7A2E10;
+  --color-egypt-sand: #C4935A;
+  --color-rome-fired: #C1440E;
+  --color-ind-charcoal: #3D2E28;
+  --color-now-glow: #FF7040;
+}
+
+/* 1. STRUCTURAL WRAPPERS & VIEWPORTS */
+.civ-scroll-container {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-void, #080604);
+  overflow: visible;
+}
+
+.civ-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 2. BACKGROUND GIANT WATERMARK */
+.civ-giant-year-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.civ-giant-year {
+  font-family: var(--font-serif, "Cormorant Garamond"), Georgia, serif;
+  font-size: 20vw;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-bone, #EAE0D5);
+  opacity: 0.08;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+  transform: translateZ(0);
+}
+
+/* 3. HORIZONTAL TRACKING RAIL & PANELS */
+.civ-panels-rail {
+  display: flex;
+  flex-direction: row;
+  width: 500vw; /* 5 panels * 100vw */
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  z-index: 2;
+}
+
+.civ-panel {
+  width: 100vw;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10vw;
+  overflow: hidden;
+}
+
+.civ-panel-content {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-content-width, 1440px);
+  height: 100%;
+  display: grid;
+  grid-template-cols: 1.2fr 0.8fr;
+  gap: 8vw;
+  align-items: center;
+}
+
+/* 4. MULTI-LAYER PARALLAX SPECIFICATIONS */
+.civ-layer {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Background Vectors and Sacred Geometry */
+.civ-layer-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.civ-svg-bg {
+  width: 70vh;
+  height: 70vh;
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+/* Midground Structural Outlines */
+.civ-layer-mg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.civ-svg-mg {
+  width: 48vh;
+  height: 48vh;
+  opacity: 0.4;
+  transform: translateY(5vh);
+}
+
+/* Text Layer */
+.civ-layer-text {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto; /* enable text selection & link interactions */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 580px;
+}
+
+.civ-title {
+  font-family: var(--font-serif, "Cormorant Garamond"), Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* 5. TACTILE 3D CSS BRICK DEFINITIONS */
+.civ-layer-fg {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.civ-brick-wrapper {
+  position: relative;
+  width: 280px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9));
+}
+
+/* Core 3D Box layout */
+.civ-brick-3d {
+  position: relative;
+  width: 240px;
+  height: 110px;
+  transform-style: preserve-3d;
+  transform: rotateX(24deg) rotateY(-36deg);
+  animation: float-ambient 6s ease-in-out infinite;
+}
+
+@keyframes float-ambient {
+  0% { transform: rotateX(24deg) rotateY(-36deg) translateY(0); }
+  50% { transform: rotateX(22deg) rotateY(-34deg) translateY(-8px); }
+  100% { transform: rotateX(24deg) rotateY(-36deg) translateY(0); }
+}
+
+.civ-brick-face {
+  position: absolute;
+  box-sizing: border-box;
+  background-size: cover;
+  border: 1px solid rgba(234, 224, 213, 0.08);
+}
+
+/* Standard dimensions mapping for 120:45:55 proportions */
+.civ-brick-front {
+  width: 240px;
+  height: 110px;
+  transform: rotateY(0deg) translateZ(55px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.civ-brick-top {
+  width: 240px;
+  height: 110px; /* matches depth translateZ */
+  transform: rotateX(90deg) translateZ(55px);
+}
+
+/* --- THEMATIC ERA DESIGNS --- */
+
+/* Mesopotamian Clay */
+.civ-brick-meso .civ-brick-front {
+  background: linear-gradient(135deg, #7A2E10 0%, #4D1A07 100%);
+  border-radius: 3px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
+}
+.civ-brick-meso .civ-brick-top {
+  background: linear-gradient(135deg, #8E3917 0%, #63230A 100%);
+}
+.civ-brick-meso .cuneiform-crack {
+  position: absolute;
+  inset: 15px;
+  border-top: 1px solid rgba(15, 8, 4, 0.55);
+  border-right: 1px solid rgba(15, 8, 4, 0.4);
+  transform: rotate(-3deg);
+  opacity: 0.6;
+}
+.civ-brick-meso .cuneiform-symbol {
+  font-family: var(--font-serif, serif);
+  font-size: 32px;
+  color: rgba(15, 8, 4, 0.7);
+  text-shadow: 1px 1px 1px rgba(255,255,255,0.06);
+  user-select: none;
+}
+
+/* Egyptian Sand Silt */
+.civ-brick-egypt .civ-brick-front {
+  background: linear-gradient(135deg, #A57E52 0%, #6E5131 100%);
+  border-radius: 2px;
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.5);
+}
+.civ-brick-egypt .civ-brick-top {
+  background: linear-gradient(135deg, #BA9163 0%, #8C673E 100%);
+}
+.civ-brick-egypt .egypt-hieroglyph {
+  font-size: 38px;
+  color: rgba(45, 32, 18, 0.85);
+  text-shadow: 1px 1px 1px rgba(255,255,255,0.08);
+}
+
+/* Roman Kiln Fired */
+.civ-brick-rome .civ-brick-front {
+  background: linear-gradient(135deg, #C1440E 0%, #6E2303 100%);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+.civ-brick-rome .civ-brick-top {
+  background: linear-gradient(135deg, #DB551C 0%, #9C3305 100%);
+}
+.civ-brick-rome .roman-stamp {
+  font-family: var(--font-serif, "Cormorant Garamond"), Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  padding: 4px 12px;
+  border: 1px solid rgba(15, 8, 4, 0.3);
+  border-radius: 50%;
+  color: rgba(15, 8, 4, 0.65);
+  background: rgba(15, 8, 4, 0.05);
+  transform: rotate(-10deg);
+}
+
+/* Industrial Engineering */
+.civ-brick-ind .civ-brick-front {
+  background: linear-gradient(135deg, #3D2E28 0%, #1F1512 100%);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.6);
+}
+.civ-brick-ind .civ-brick-top {
+  background: linear-gradient(135deg, #4A3A33 0%, #2A1E1A 100%);
+}
+.civ-brick-ind .ind-frog {
+  width: 75%;
+  height: 50%;
+  border: 2px solid rgba(15, 8, 4, 0.4);
+  background: rgba(15, 8, 4, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.7), 1px 1px 1px rgba(255,255,255,0.03);
+}
+.civ-brick-ind .ind-frog span {
+  font-family: var(--font-sans, "Space Grotesk"), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  color: rgba(234, 224, 213, 0.2);
+  text-shadow: -1px -1px 0 rgba(0,0,0,0.8);
+}
+
+/* Present-day Architectural Ceramic */
+.civ-brick-now .civ-brick-front {
+  background: linear-gradient(135deg, #120E0D 0%, #050404 100%);
+  border: 1px solid rgba(255, 112, 64, 0.12);
+  box-shadow: inset 0 0 20px rgba(255, 112, 64, 0.15), 0 0 40px rgba(193, 68, 14, 0.1);
+}
+.civ-brick-now .civ-brick-top {
+  background: linear-gradient(135deg, #1C1615 0%, #0A0808 100%);
+}
+.civ-brick-now .glow-core-line {
+  width: 90%;
+  height: 1px;
+  background: #FF7040;
+  box-shadow: 0 0 12px #FF7040, 0 0 4px #C1440E;
+  opacity: 0.85;
+  animation: core-pulsate 2.5s ease-in-out infinite;
+}
+
+@keyframes core-pulsate {
+  0%, 100% { opacity: 0.55; filter: brightness(0.8); }
+  50% { opacity: 0.95; filter: brightness(1.3) drop-shadow(0 0 4px #FF7040); }
+}
+
+/* 6. BOTTOM NAVIGATION CONTROLS */
+.civ-navigation {
+  position: absolute;
+  bottom: 8%;
+  left: 10vw;
+  right: 10vw;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 100;
+}
+
+.civ-progress-track {
+  width: 100%;
+  height: 2px;
+  background: var(--color-char, #1E1410);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.civ-progress-fill {
+  height: 100%;
+  background: var(--color-kiln, #C1440E);
+  transition: width 0.15s ease-out;
+}
+
+.civ-dots {
+  display: flex;
+  justify-content: space-between;
+}
+
+.civ-dot {
+  font-family: var(--font-mono, "Space Mono"), monospace;
+  font-size: 10px;
+  color: var(--color-dust, #6B5444);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition-fast, all 0.2s cubic-bezier(0.25, 1, 0.5, 1));
+  padding-bottom: 5px;
+  border-bottom: 1px solid transparent;
+}
+
+.civ-dot:hover {
+  color: var(--color-bone, #EAE0D5);
+}
+
+.civ-dot.active {
+  color: var(--color-kiln, #C1440E);
+  border-bottom-color: var(--color-kiln, #C1440E);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   7. MOBILE ADAPTIVE VIEWPORTS (Vertical Stacking Fallbacks)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .civ-viewport {
+    height: auto;
+    overflow: visible;
+  }
+
+  .civ-giant-year-wrapper {
+    position: fixed; /* keep year watermark fixed in background */
+    z-index: 1;
+  }
+
+  .civ-giant-year {
+    font-size: 32vw;
+  }
+
+  .civ-panels-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    z-index: 2;
+  }
+
+  .civ-panel {
+    width: 100%;
+    height: 100vh; /* vertical panel cards */
+    padding: 0 8vw;
+    border-bottom: 1px solid var(--color-char, #1E1410);
+  }
+
+  .civ-panel-content {
+    grid-template-cols: 1fr;
+    grid-template-rows: auto auto;
+    gap: 6vh;
+    padding-top: 10vh;
+    height: auto;
+  }
+
+  .civ-layer-bg, .civ-layer-mg {
+    transform: scale(0.8);
+  }
+
+  .civ-layer-text {
+    text-align: center;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .civ-title {
+    font-size: 2.75rem !important;
+    text-align: center;
+  }
+
+  .civ-desc {
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  .civ-layer-fg {
+    margin-top: 2vh;
+  }
+
+  .civ-brick-3d {
+    transform: rotateX(20deg) rotateY(-25deg) scale(0.95);
+    animation: float-ambient-mobile 5s ease-in-out infinite;
+  }
+
+  @keyframes float-ambient-mobile {
+    0% { transform: rotateX(20deg) rotateY(-25deg) translateY(0) scale(0.95); }
+    50% { transform: rotateX(18deg) rotateY(-22deg) translateY(-6px) scale(0.95); }
+    100% { transform: rotateX(20deg) rotateY(-25deg) translateY(0) scale(0.95); }
+  }
+
+  /* Fixed screen indicators */
+  .civ-navigation {
+    position: fixed;
+    bottom: 5vh;
+    left: 8vw;
+    right: 8vw;
+    pointer-events: none;
+    z-index: 50;
+  }
+  
+  .civ-dot {
+    pointer-events: auto; /* restore clicking dots on mobile */
+  }
+}

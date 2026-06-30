@@ -1,0 +1,54 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   WEIGHT COMPARISON STYLES — RUBRA PHASE 5 LUXURY SPECIFICATIONS
+   ========================================================================== */
+
+#weight-comparison-section {
+  background-color: var(--color-void, #080604);
+  position: relative;
+}
+
+/* Base list item resets and layout controls */
+.comparison-row {
+  border-color: var(--color-ash, #3D2E28);
+  transition: border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: border-color, transform;
+}
+
+/* Glow bar highlights on active states */
+.comparison-bar-brick {
+  will-change: width;
+  position: relative;
+}
+
+.comparison-bar-object {
+  will-change: width;
+}
+
+/* Elegant radial gradients */
+.stone-grain {
+  background-image: radial-gradient(rgba(234, 224, 213, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Glowing limits for brick permanence scales */
+.bg-glow {
+  background-color: var(--color-glow, #FF7040);
+  box-shadow: 0 0 12px var(--color-glow, #FF7040), 0 0 4px var(--color-kiln, #C1440E);
+}
+
+/* 3. RESPONSIVE ADAPTATIONS */
+@media (max-width: 767px) {
+  .comparison-row {
+    padding: 24px !important;
+  }
+  
+  .comparison-row .text-3xl {
+    font-size: 1.75rem !important;
+    line-height: 1.15;
+  }
+}

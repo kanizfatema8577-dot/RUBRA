@@ -1,0 +1,124 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* ==========================================================================
+   ACQUISITION LUXURY STYLESHEET — RUBRA PHASE 9
+   ========================================================================== */
+
+#acquisition-section {
+  position: relative;
+  background-color: var(--color-void);
+  border-top: 1px solid var(--color-ash);
+}
+
+/* Three Luxury Acquisition Tiers Grid and Base Elevation Settings */
+.acquisition-tier-card {
+  background-color: rgba(30, 20, 16, 0.8); /* Char translucent base */
+  border: 1px solid var(--color-ash);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  transition: all 0.5s var(--ease-luxury);
+  will-change: transform, border-color, box-shadow;
+}
+
+/* Hover Elevation: "Slide on hover like lifting a museum case lid" */
+.acquisition-tier-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(193, 68, 14, 0.4); /* Kiln soft glow */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(193, 68, 14, 0.08);
+}
+
+/* Special Monument card style holding gold borders */
+.acquisition-tier-card#tier-card-monument {
+  border-color: rgba(196, 147, 90, 0.4); /* Burnished Gold */
+}
+
+.acquisition-tier-card#tier-card-monument:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(196, 147, 90, 0.16);
+}
+
+/* Museum Display Glass Case Reflection overlay effect */
+.museum-case-glare {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.02) 60%,
+    transparent 100%
+  );
+  transform: translateY(-50%) skewY(-20deg);
+  height: 200%;
+  transition: transform 0.8s var(--ease-luxury);
+}
+
+.acquisition-tier-card:hover .museum-case-glare {
+  transform: translateY(0%) skewY(-20deg);
+  opacity: 0.15;
+}
+
+/* Spec bullet transitions */
+.acquisition-tier-card ul li {
+  transition: color 0.3s ease;
+}
+
+.acquisition-tier-card:hover ul li {
+  color: var(--color-bone);
+}
+
+/* Purchase CTA custom button behaviors */
+.acquire-tier-cta {
+  font-weight: 500;
+  transition: all 0.4s var(--ease-luxury);
+}
+
+.acquire-tier-cta:hover {
+  letter-spacing: 0.12em;
+  transform: scale(1.02);
+}
+
+.acquire-tier-cta:active {
+  transform: scale(0.98);
+}
+
+/* Checkout Dialog Modal Overlays */
+#acquire-modal-backdrop {
+  backdrop-filter: blur(12px) saturate(80%);
+  -webkit-backdrop-filter: blur(12px) saturate(80%);
+}
+
+#acquire-modal {
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.98), 0 0 60px rgba(193, 68, 14, 0.15);
+  border-color: var(--color-ash);
+}
+
+/* Form field inputs and focus animations */
+#acquire-client-name {
+  caret-color: var(--color-kiln);
+  transition: all 0.3s ease;
+}
+
+#acquire-client-name:focus {
+  border-color: var(--color-kiln);
+  background-color: rgba(8, 6, 4, 0.6);
+  box-shadow: 0 0 15px rgba(193, 68, 14, 0.12);
+}
+
+/* Success status bouncing checkbox circles */
+#acquire-success .w-16 {
+  box-shadow: 0 0 25px rgba(196, 147, 90, 0.3);
+  animation: pulse-success-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse-success-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(196, 147, 90, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px 5px rgba(196, 147, 90, 0.5);
+    transform: scale(1.05);
+  }
+}
